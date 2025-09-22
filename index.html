@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stake VIP — Accordéons Unifiés</title>
+  <style>
+    :root{
+      --bg:#1B2B38;
+      --card:#1b2e3b;
+      --card-hi:#213a49;
+      --stroke:#2a4556;
+      --text:#eaf3f9;
+      --muted:#c5d1db;
+      --icon-bg:#2a3f4d;
+      --icon:#d9e9f9;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(0,0,0,.28);
+      --hover:rgba(255,255,255,.04);
+      --badge-blue:#2F80ED;
+      --badge-gold:#F2B233;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);color:var(--text);line-height:1.5;
+      min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px
+    }
+    .wrap{width:100%;max-width:540px;margin:0 auto}
+    header{display:flex;justify-content:center;margin-bottom:24px}
+    header img{width:100%;max-width:none;height:60px;object-fit:cover;}
+
+    .list{display:grid;gap:14px;position:relative}
+    /* Removed glowing radial ::before to keep uniform background that matches the header */
+
+    .card{
+      background:linear-gradient(to bottom,var(--card),var(--card-hi));
+      border-radius:var(--radius);border:1px solid var(--stroke);
+      box-shadow:var(--shadow);overflow:hidden;transition:all .3s ease
+    }
+    .head{
+      display:flex;align-items:center;width:100%;gap:12px;
+      padding:16px;background:transparent;border:none;cursor:pointer;color:inherit;text-align:left
+    }
+    .head:hover{background:var(--hover)}
+    .icon{width:40px;height:40px;background:var(--icon-bg);border-radius:10px;border:1px solid var(--stroke);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .icon svg{width:22px;height:22px;stroke:var(--icon);stroke-width:1.8}
+    .title{font-weight:800;font-size:16px;flex-grow:1}
+    .badges{display:flex;gap:8px;align-items:center}
+    .badge{
+      display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--stroke)
+    }
+    .badge.blue{background:var(--badge-blue);color:#fff}
+    .badge.gold{background:var(--badge-gold);color:#1e293b}
+
+    .chev{width:24px;height:24px;transition:transform .3s ease}
+    .chev svg{width:100%;height:100%;stroke:var(--muted);stroke-width:2}
+    .card.open .chev{transform:rotate(90deg)}
+
+    .content{max-height:0;overflow:hidden;transition:max-height .3s ease;border-top:1px solid transparent}
+    .card.open .content{border-top-color:var(--stroke);background:linear-gradient(to bottom,rgba(255,255,255,.02),transparent)}
+    .inner{padding:0 16px 16px 68px;color:var(--text)}
+    p{margin-bottom:10px}
+    ul{margin:8px 0 10px 18px}
+    li{margin:6px 0}
+    a{color:#cfe7ff;text-decoration:underline}
+    .cta{
+      display:inline-block;margin-top:10px;padding:10px 14px;border-radius:999px;font-weight:800;
+      text-align:center;text-decoration:none;border:1px solid var(--stroke);background:var(--badge-blue);color:#fff
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="header.png" alt="Stake VIP">
+    </header>
+
+    <div class="list">
+      <!-- Les rangs VIP -->
+      <section class="card" id="rangs">
+        <button class="head" aria-expanded="false" aria-controls="panel-1" id="btn-1">
+          <div class="icon">
+            <!-- trophy -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21h8"></path><path d="M12 17v4"></path>
+              <path d="M7 4h10v3a5 5 0 0 1-10 0V4z"></path>
+              <path d="M5 7a2 2 0 0 1-2-2V4h4v1a2 2 0 0 1-2 2z"></path>
+              <path d="M19 7a2 2 0 0 0 2-2V4h-4v1a2 2 0 0 0 2 2z"></path>
+            </svg>
+          </div>
+          <span class="title">Les rangs VIP</span>
+          <div class="badges"><span class="badge gold">Avantages</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-1">
+          <div class="inner">
+            <p>Le programme VIP de Stake récompense les joueurs les plus actifs avec des avantages exclusifs. Plus vous jouez, plus vous montez en rang et plus vos récompenses sont importantes.</p>
+            <ul>
+              <li>Bronze — 100 000 $US de mises</li>
+              <li>Argent — 250 000 $US de mises</li>
+              <li>Or — 500 000 $US de mises</li>
+              <li>Platine — 1 000 000 $US de mises</li>
+              <li>Diamant — 2 500 000 $US de mises</li>
+            </ul>
+            <a class="cta" href="https://stake.bet/fr/vip-club" target="_blank" rel="noopener">Stake – VIP CLUB ⭐</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Les recharges -->
+      <section class="card" id="recharges">
+        <button class="head" aria-expanded="false" aria-controls="panel-2" id="btn-2">
+          <div class="icon">
+            <!-- gem -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l3 4-9 14L3 7z"></path><path d="M6 3l6 7 6-7"></path>
+            </svg>
+          </div>
+          <span class="title">Les recharges</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-2">
+          <div class="inner">
+            <p>Les bonus de recharge sont disponibles toutes les 24 heures. Si vous ne rechargez pas dans ce délai, le bonus est perdu définitivement. Les montants varient selon votre rang VIP.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Le rakeback -->
+      <section class="card" id="rakeback">
+        <button class="head" aria-expanded="false" aria-controls="panel-3" id="btn-3">
+          <div class="icon">
+            <!-- undo -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20a8 8 0 0 0-15-6"></path>
+            </svg>
+          </div>
+          <span class="title">Le rakeback</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-3">
+          <div class="inner">
+            <p>Le rakeback est un pourcentage progressif de vos pertes remboursé. Disponible dès le rang Bronze, rétroactif sur les 7 derniers jours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bonus Weekly -->
+      <section class="card" id="weekly">
+        <button class="head" aria-expanded="false" aria-controls="panel-4" id="btn-4">
+          <div class="icon">
+            <!-- calendar -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <span class="title">Bonus Weekly</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-4">
+          <div class="inner">
+            <p>Chaque samedi à 14h30 (UTC+2), les joueurs VIP reçoivent un bonus hebdomadaire basé sur leur activité et leur rang.</p>
+            <a class="cta" href="https://t.me/+f7gWYIe0IyoyNzY1" target="_blank" rel="noopener">Stake – VIP Telegram ✈️</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bonus Monthly -->
+      <section class="card" id="monthly">
+        <button class="head" aria-expanded="false" aria-controls="panel-5" id="btn-5">
+          <div class="icon">
+            <!-- calendar-alt -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M8 14h8M8 18h5"></path>
+            </svg>
+          </div>
+          <span class="title">Bonus Monthly</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-5">
+          <div class="inner">
+            <p>Un bonus mensuel est disponible pour les joueurs vérifiés et actifs. Un seul bonus par mois, quel que soit le rang VIP.</p>
+            <a class="cta" href="https://t.me/+f7gWYIe0IyoyNzY1" target="_blank" rel="noopener">Stake – VIP Telegram ✈️</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Les défis -->
+      <section class="card" id="defis">
+        <button class="head" aria-expanded="false" aria-controls="panel-6" id="btn-6">
+          <div class="icon">
+            <!-- target -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <span class="title">Les défis</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-6">
+          <div class="inner">
+            <p>Des défis spéciaux sont régulièrement proposés avec des récompenses uniques (ex. “Release the Kraken” : 200 % sur les 5 premiers dépôts).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Les codes -->
+      <section class="card" id="codes">
+        <button class="head" aria-expanded="false" aria-controls="panel-7" id="btn-7">
+          <div class="icon">
+            <!-- key -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-9.6 9.6"></path>
+              <circle cx="7" cy="17" r="5"></circle>
+              <path d="M7 17h4l3 3"></path>
+            </svg>
+          </div>
+          <span class="title">Les codes</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-7">
+          <div class="inner">
+            <p>Les codes partenaires offrent des bonus uniques. Chaque code est à usage unique et peut être limité dans le temps ou en quantité.</p>
+            <a class="cta" href="https://stake.bet/fr/settings/offers" target="_blank" rel="noopener">Utiliser votre Drop Bonus 🔓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tombola hebdomadaire -->
+      <section class="card" id="tombola">
+        <button class="head" aria-expanded="false" aria-controls="panel-8" id="btn-8">
+          <div class="icon">
+            <!-- slot -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M6 12h12M12 8v8"></path>
+            </svg>
+          </div>
+          <span class="title">Tombola hebdomadaire</span>
+          <div class="badges"><span class="badge blue">Bonus</span></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-8">
+          <div class="inner">
+            <p>Participez à la tombola hebdomadaire de 75 000 $US ! 1 ticket par tranche de 1 000 $US misés. Tirage tous les samedis à 18h GMT.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conditions -->
+      <section class="card" id="conditions">
+        <button class="head" aria-expanded="false" aria-controls="panel-9" id="btn-9">
+          <div class="icon">
+            <!-- alert -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12" y2="17"></line>
+            </svg>
+          </div>
+          <span class="title">Conditions</span>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor"/></svg></div>
+        </button>
+        <div class="content" id="panel-9">
+          <div class="inner">
+            <p>Pour être éligible aux avantages VIP, vous devez avoir un compte affilié et être en dessous du rang Bronze. Contactez le bot VIP pour plus d'informations.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+
+      let ro;
+      if ('ResizeObserver' in window) {
+        ro = new ResizeObserver(entries => {
+          entries.forEach(entry => {
+            const panel = entry.target;
+            if (panel.classList.contains('content') && panel.style.maxHeight !== '0px') {
+              panel.style.maxHeight = panel.scrollHeight + 'px';
+            }
+          });
+        });
+      }
+
+      function closeAllExcept(except=null){
+        cards.forEach(c=>{
+          if(c!==except){
+            c.classList.remove('open');
+            const btn = c.querySelector('.head');
+            const panel = document.getElementById(btn.getAttribute('aria-controls'));
+            btn.setAttribute('aria-expanded','false');
+            panel.style.maxHeight='0';
+            if(ro) ro.unobserve(panel);
+          }
+        });
+      }
+      function openCard(card){
+        const btn = card.querySelector('.head');
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if(btn.getAttribute('aria-expanded')==='true') return;
+        closeAllExcept(card);
+        btn.setAttribute('aria-expanded','true');
+        card.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        if(ro) ro.observe(panel);
+      }
+      function toggle(e){
+        e.stopPropagation();
+        const btn = this;
+        const card = btn.closest('.card');
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const isOpen = btn.getAttribute('aria-expanded')==='true';
+        if(isOpen){
+          btn.setAttribute('aria-expanded','false');
+          card.classList.remove('open');
+          panel.style.maxHeight='0';
+          if(ro) ro.unobserve(panel);
+        }else{
+          openCard(card);
+        }
+      }
+
+      document.querySelectorAll('.head').forEach(btn=>{
+        btn.addEventListener('click',toggle);
+        btn.addEventListener('keydown',function(e){
+          if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle.call(this,e); }
+        });
+      });
+
+      // Support des ancres sans “changement de page”
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',function(e){
+          const id=this.getAttribute('href').slice(1);
+          if(!id) return;
+          const card=document.getElementById(id);
+          if(card && card.classList.contains('card')){
+            e.preventDefault();
+            openCard(card);
+            card.scrollIntoView({behavior:'smooth',block:'start'});
+            history.pushState(null,'','#'+id);
+          }
+        });
+      });
+
+      if(location.hash){
+        const id=location.hash.replace('#','');
+        const card=document.getElementById(id);
+        if(card && card.classList.contains('card')){
+          setTimeout(()=>{ openCard(card); card.scrollIntoView({behavior:'smooth',block:'start'}); },0);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
